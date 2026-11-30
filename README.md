@@ -1,9 +1,3 @@
-<div align="center">
-
-<a href="https://github.com/rtynbirf/cell65-host"><img src="banner.png" width="100%" alt="cell65-host — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
-
-</div>
-
 <!--ФОРЖ:МУЗА:НАЧАЛО-->
 <div align="center">
   <img src="https://cdn.jsdelivr.net/gh/rtynbirf/cell65-host@main/repo-muse.svg" width="100%" alt="Муза cell65-host: мастерская КАЛДЕР · МОБИЛЬ, кузня ПОЛИМАТ, раунд 12 · REVE=РЕВО" />
@@ -14,13 +8,25 @@
 
 <!--ФОРЖ:ПАСПОРТ:НАЧАЛО-->
 <div align="center">
-  <img src="revo-page.svg" width="100%" alt="РЕВО-паспорт страницы cell65-host в каноне ORNAMENTAL MYTHO-REALISM: орнаментальная решётка, медальон-миф, строение файлов, лексикон — по фактическому контенту" />
+  <img src="revo-page.svg" width="100%" alt="РЕВО-паспорт страницы cell65-host №8 в каноне ORNAMENTAL MYTHO-REALISM: орнаментальная решётка, медальон-миф, строение файлов, лексикон — по фактическому контенту" />
 </div>
 
 | ФАЙЛОВ | ПАПОК | КОММИТОВ | ОБНОВЛЕНО | РЕЛИЗОВ |
 |---:|---:|---:|---|---:|
-| 161 | 36 | 284 | 2026-11-30 | 4 |
+| 161 | 37 | 285 | 2026-11-30 | 2 |
 <!--ФОРЖ:ПАСПОРТ:КОНЕЦ-->
+
+# cell65-host
+
+<div align="center">
+
+<a href="https://github.com/rtynbirf/cell65-host"><img src="banner.png" width="100%" alt="cell65-host — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
+
+</div>
+
+
+
+
 
 # cell65-host
 
