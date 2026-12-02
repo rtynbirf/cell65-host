@@ -1,7 +1,7 @@
 name: bundle-backup
 on:
   schedule:
-    - cron: '0 3 * * 1'   # понедельник 03:00 UTC
+    - cron: '40 5 * * 1'   # понедельник 03:00 UTC
   workflow_dispatch:
 
 permissions:
