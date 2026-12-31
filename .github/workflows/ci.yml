@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false  # x15 zizmor artipacked
       - name: Окружение
         run: node --version && python3 --version
-      - name: Функциональные тесты PAC-движка (28/28 = зелёный)
+      - name: Функциональные тесты PAC-движка (движок + генераторы + IPv6 boundaries)
         run: node tools/test_pac.mjs
       - name: JSON-целостность manifest + правил
         run: |

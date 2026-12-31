@@ -76,10 +76,15 @@ function ac65IsPrivateHost(h) {{
     if (p[0] === '169' && p[1] === '254') return true;
     return false;
   }}
-  if (h.indexOf(':') !== -1) {{
-    if (h === '::1' || h === '[::1]') return true;
-    if (h.indexOf('fe80') === 0) return true;
-    if (h.indexOf('fc') === 0 || h.indexOf('fd') === 0) return true;
+  var ipv6 = h;
+  if (ipv6.length > 2 && ipv6.charAt(0) === '[' && ipv6.charAt(ipv6.length - 1) === ']') {{
+    ipv6 = ipv6.slice(1, -1);
+  }}
+  if (ipv6.indexOf(':') !== -1) {{
+    if (ipv6 === '::1') return true;
+    var firstHextet = parseInt(ipv6.slice(0, 4), 16);
+    if (!isNaN(firstHextet) && firstHextet >= 0xfe80 && firstHextet <= 0xfebf) return true;
+    if (!isNaN(firstHextet) && firstHextet >= 0xfc00 && firstHextet <= 0xfdff) return true;
     return false;
   }}
   return false;
