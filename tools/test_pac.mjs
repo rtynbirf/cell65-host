@@ -2,6 +2,11 @@
 import { buildPacData, buildProxyConfig, normalizeDomains } from '../anticensormv3/lib/pac-engine.js';
 import { QUICK_PACS } from '../anticensormv3/lib/defaults.js';
 import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 let failed = 0;
 function expect(cond, label) {
@@ -65,6 +70,48 @@ expect(g.rules.singleProxy.scheme === 'socks5' && g.rules.singleProxy.port === 1
 expect(g.rules.fallbackProxy.host === '127.0.0.1', 'fallbackProxy задан');
 expect(g.rules.bypassList.includes('<local>'), 'bypassList содержит <local>');
 expect(g.rules.bypassList.includes('mail.example.ru'), 'bypassList включает исключения');
+
+console.log('== IPv6 private-network bypass (RFC 4193 / RFC 4291) ==');
+function checkPrivateIpv6(script, label) {
+  const box = { shExpMatch: sandbox.shExpMatch };
+  vm.createContext(box);
+  vm.runInContext(script, box);
+  box.AC65_SCOPE_ALL = true;
+  const privateHosts = [
+    'fe80::1', '[fe80::1]',
+    'fe90::1', '[fe90::1]',
+    'febf::1', '[febf::1]',
+    'fc00::1', '[fc00::1]',
+    'fdff::1', '[fdff::1]'
+  ];
+  for (const host of privateHosts) {
+    expect(box.FindProxyForURL(`https://${host}/`, host) === 'DIRECT', `${label}: ${host} -> DIRECT`);
+  }
+  const publicBoundaries = [
+    'fe7f::1', '[fe7f::1]',
+    'fec0::1', '[fec0::1]',
+    'fbff::1', '[fbff::1]',
+    'fe00::1', '[fe00::1]'
+  ];
+  for (const host of publicBoundaries) {
+    expect(box.FindProxyForURL(`https://${host}/`, host).startsWith('SOCKS5'), `${label}: ${host} -> proxy`);
+  }
+}
+checkPrivateIpv6(pacAll, 'JS engine');
+
+const committedPac = readFileSync(new URL('../pac/antizensor.pac', import.meta.url), 'utf8');
+checkPrivateIpv6(committedPac, 'committed PAC artifact');
+
+const tempDir = mkdtempSync(join(tmpdir(), 'ac65-pac-'));
+try {
+  const generatedPath = join(tempDir, 'generated.pac');
+  const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+  execFileSync('python3', ['pac/build_pac.py', '--scope', 'all', '--out', generatedPath], { cwd: repoRoot });
+  const generatedPac = readFileSync(generatedPath, 'utf8');
+  checkPrivateIpv6(generatedPac, 'Python-generated PAC');
+} finally {
+  rmSync(tempDir, { recursive: true, force: true });
+}
 
 console.log('== direct ==');
 expect(buildProxyConfig({ mode: 'direct' }).mode === 'direct', 'mode=direct');
